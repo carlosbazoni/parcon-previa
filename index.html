@@ -70,6 +70,7 @@
       .nome-campo { @apply block font-semibold text-sm text-grafite mb-1; }
       .botao-zap { @apply inline-flex items-center justify-center gap-2 bg-zap text-zap-texto font-bold rounded-lg px-6 py-3.5 hover:brightness-95; }
       .botao-azul { @apply inline-flex items-center justify-center gap-2 bg-petroleo text-white font-bold rounded-lg px-6 py-3.5 hover:bg-petroleo-escuro; }
+      .aba { @apply min-h-[48px] rounded-lg px-4 font-bold text-grafite aria-pressed:bg-marinho aria-pressed:text-white; }
     }
   </style>
   <style>
@@ -310,6 +311,13 @@
         <h2 class="titulo mb-4">Modelos e preços</h2>
         <p class="mb-6 max-w-xl">Escolha pela marca ou pelo tamanho e chame no WhatsApp. Os preços podem mudar, e o valor com instalação passamos na conversa.</p>
 
+        <div id="abas-produtos" role="group" aria-label="Aparelhos novos ou seminovos"
+             class="grid grid-cols-2 gap-1 max-w-sm rounded-xl bg-gelo border border-grafite/10 p-1 mb-5">
+          <button type="button" data-condicao="Novo" aria-pressed="true" class="aba">Novos</button>
+          <button type="button" data-condicao="Seminovo" aria-pressed="false" class="aba">Seminovos</button>
+        </div>
+        <p id="nota-seminovos" hidden class="mb-5 max-w-xl">O estoque de seminovos muda bastante. Chame no WhatsApp para saber o que tem hoje, com preço e fotos.</p>
+
         <form id="filtros-produtos" class="flex gap-2 md:gap-4 max-w-2xl mb-4 [&>div]:flex-1" aria-label="Filtrar aparelhos">
           <div>
             <label for="filtro-marca" class="nome-campo">Marca</label>
@@ -318,10 +326,6 @@
           <div>
             <label for="filtro-btus" class="nome-campo">BTUs</label>
             <select id="filtro-btus" name="btus" class="campo !px-2 md:!px-3"><option value="">Todos</option></select>
-          </div>
-          <div>
-            <label for="filtro-condicao" class="nome-campo">Condição</label>
-            <select id="filtro-condicao" name="condicao" class="campo !px-2 md:!px-3"><option value="">Todos</option></select>
           </div>
         </form>
 
@@ -445,9 +449,7 @@
   <!-- ================= RODAPÉ ================= -->
   <footer class="bg-noite text-white/80 text-sm">
     <div class="max-w-6xl mx-auto px-4 py-8 md:pr-24 flex flex-col md:flex-row gap-3 justify-between">
-      <p>&copy; <span id="ano"></span> Parcon Ar Condicionado. Londrina/PR. CREA 5938/2009.</p>
-      <a href="https://www.facebook.com/Parcon-Ar-Condicionado-435363243228521" target="_blank" rel="noopener" class="underline underline-offset-4">Facebook</a>
-    </div>
+      <p>&copy; <span id="ano"></span> Parcon Ar Condicionado. Londrina/PR. CREA 5938/2009.</p>    </div>
   </footer>
 
   <!-- Barra fixa no celular -->
@@ -535,17 +537,18 @@
     // ===================== SERVIÇOS E DÚVIDAS =====================
     function montarServicos() {
       document.getElementById("lista-servicos").innerHTML = SERVICOS.map(s => `
-        <li class="flex sm:flex-col rounded-2xl overflow-hidden bg-white shadow-sm">
-          <!-- no celular a foto fica ao lado do texto, para a lista não ficar comprida -->
-          <div class="w-28 shrink-0 sm:w-auto sm:aspect-[4/3] bg-white overflow-hidden relative">
-            <!-- scale esconde a borda preta que as fotos atuais têm -->
+        <li class="flex flex-col rounded-2xl overflow-hidden bg-white shadow-sm">
+          <!-- a foto aparece inteira em qualquer tela. Ela é um pouco maior que a moldura só
+               para esconder a borda preta que as fotos atuais têm -->
+          <div class="relative overflow-hidden aspect-[878/652] bg-white border-b border-grafite/10">
             <img src="${PASTA_IMAGENS}${s.foto}" alt="Foto ilustrativa do serviço: ${s.nome}"
-                 loading="lazy" width="900" height="674" class="absolute inset-0 w-full h-full object-cover scale-[1.08] sm:scale-[1.05]"
+                 loading="lazy" width="900" height="674"
+                 class="absolute max-w-none w-[102.5%] h-[103.4%] -left-[1.25%] -top-[1.7%]"
                  onerror="this.remove()">
           </div>
-          <div class="p-4 sm:p-6 flex flex-col grow border-l sm:border-l-0 sm:border-t border-grafite/10">
-            <h3 class="font-display font-bold uppercase text-xl sm:text-2xl leading-tight text-grafite mb-1 sm:mb-2">${s.nome}</h3>
-            <p class="text-[15px] sm:text-base leading-snug sm:leading-normal mb-1 sm:mb-3 grow">${s.texto}</p>
+          <div class="p-5 sm:p-6 flex flex-col grow">
+            <h3 class="font-display font-bold uppercase text-2xl leading-tight text-grafite mb-2">${s.nome}</h3>
+            <p class="mb-3 grow">${s.texto}</p>
             <a href="${montarLinkWhatsapp(`Olá! Vim pelo site da Parcon. Preciso de: ${s.opcao}.`)}"
                target="_blank" rel="noopener" aria-label="Pedir orçamento de ${s.nome} pelo WhatsApp"
                class="inline-flex self-start items-center gap-1 min-h-[44px] font-bold text-petroleo-escuro hover:underline underline-offset-4">
@@ -635,6 +638,10 @@
     // ===================== APARELHOS =====================
     let produtos = [];
     let mostrarTodos = false;
+    let condicaoAtual = "Novo";   // aba escolhida: "Novo" ou "Seminovo"
+
+    const ehSeminovo = p => /seminovo/i.test(p.condicao);
+    const produtosDaAba = () => produtos.filter(p => ehSeminovo(p) === (condicaoAtual === "Seminovo"));
 
     // Lê o CSV, inclusive campos entre aspas (o Google Planilhas usa quando há vírgula)
     function lerCsv(texto) {
@@ -689,18 +696,19 @@
       </svg>`;
 
     function montarCartaoProduto(p) {
-      const nome = `${p.marca} ${p.modelo}`;
+      // "Várias marcas" é só um aviso no cartão, não faz parte do nome
+      const nome = /^v[aá]rias/i.test(p.marca) ? p.modelo : `${p.marca} ${p.modelo}`;
       const detalhes = [p.ciclo, p.tecnologia, p.voltagem].filter(Boolean).join(" · ");
       const preco = p.preco
         ? p.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
         : "Sob consulta";
       const mensagem = [
         "Olá! Vim pelo site da Parcon e tenho interesse neste aparelho:",
-        `${nome}, ${formatarNumero(p.btus)} BTUs, ${detalhes} (${p.condicao})`,
+        [nome, `${formatarNumero(p.btus)} BTUs`, detalhes].filter(Boolean).join(", ") + ` (${p.condicao})`,
         p.preco ? `Preço no site: ${preco}. Está disponível?` : "Qual é o preço? Está disponível?",
       ].join("\n");
       const foto = p.foto && (p.foto.startsWith("http") ? p.foto : PASTA_IMAGENS + p.foto);
-      const seminovo = p.condicao.toLowerCase() === "seminovo";
+      const seminovo = ehSeminovo(p);
 
       return `
         <li class="flex flex-col rounded-2xl overflow-hidden bg-white border border-grafite/10 shadow-sm">
@@ -719,17 +727,16 @@
             <p class="font-bold text-grafite ${p.preco ? "text-xl md:text-2xl" : "text-lg"} leading-tight mb-3">${preco}</p>
             <a href="${montarLinkWhatsapp(mensagem)}" target="_blank" rel="noopener"
                aria-label="Perguntar sobre ${escaparHtml(nome)} de ${formatarNumero(p.btus)} BTUs pelo WhatsApp"
-               class="botao-zap !px-2 !py-2.5 text-sm md:text-base">Quero este</a>
+               class="botao-zap !px-2 !py-2.5 text-sm md:text-base">${p.preco ? "Quero este" : "Consultar"}</a>
           </div>
         </li>`;
     }
 
     function mostrarProdutos() {
       const filtros = document.getElementById("filtros-produtos").elements;
-      const escolhidos = produtos.filter(p =>
+      const escolhidos = produtosDaAba().filter(p =>
         (!filtros.marca.value || p.marca === filtros.marca.value) &&
-        (!filtros.btus.value || p.btus === Number(filtros.btus.value)) &&
-        (!filtros.condicao.value || p.condicao === filtros.condicao.value));
+        (!filtros.btus.value || p.btus === Number(filtros.btus.value)));
       const visiveis = mostrarTodos ? escolhidos : escolhidos.slice(0, PRODUTOS_NA_PRIMEIRA_TELA);
 
       document.getElementById("lista-produtos").innerHTML = visiveis.map(montarCartaoProduto).join("");
@@ -740,6 +747,29 @@
       document.getElementById("whatsapp-produtos").hidden = escolhidos.length > 0;
     }
 
+    // Troca entre Novos e Seminovos e monta os filtros com o que existe na aba
+    function abrirAba(condicao) {
+      condicaoAtual = condicao;
+      mostrarTodos = false;
+      document.querySelectorAll("#abas-produtos button").forEach(botao =>
+        botao.setAttribute("aria-pressed", String(botao.dataset.condicao === condicao)));
+      document.getElementById("nota-seminovos").hidden = condicao !== "Seminovo";
+
+      let algumFiltro = false;
+      ["marca", "btus"].forEach(campo => {
+        const select = document.getElementById(`filtro-${campo}`);
+        const valores = [...new Set(produtosDaAba().map(p => p[campo]).filter(Boolean))];
+        if (campo !== "btus") valores.sort();
+        select.length = 1;   // mantém só a opção "Todas" ou "Todos"
+        valores.forEach(v => select.add(new Option(campo === "btus" ? formatarNumero(v) : v, v)));
+        // filtro com uma opção só não serve para nada
+        select.parentElement.hidden = valores.length < 2;
+        algumFiltro = algumFiltro || valores.length > 1;
+      });
+      document.getElementById("filtros-produtos").hidden = !algumFiltro;
+      mostrarProdutos();
+    }
+
     async function carregarProdutos() {
       try {
         const resposta = await fetch(PLANILHA_PRODUTOS, { cache: "no-store" });
@@ -747,24 +777,13 @@
         produtos = lerCsv(await resposta.text())
           .filter(p => p.marca && p.modelo && !/^n[aã]o$/i.test(p.mostrar))
           .map(p => ({ ...p, btus: Number(p.btus.replace(/\D/g, "")), preco: lerPreco(p.preco) }))
-          // do menor tamanho para o maior; em cada um, os novos primeiro e depois o preço
-          .sort((a, b) => a.btus - b.btus
-            || /seminovo/i.test(a.condicao) - /seminovo/i.test(b.condicao)
-            || (a.preco || Infinity) - (b.preco || Infinity));
+          // do menor tamanho para o maior e, em cada um, do mais barato ao mais caro
+          .sort((a, b) => a.btus - b.btus || (a.preco || Infinity) - (b.preco || Infinity));
         if (!produtos.length) throw new Error("Lista vazia");
-
-        // as opções dos filtros saem da própria lista
-        ["marca", "btus", "condicao"].forEach(campo => {
-          const select = document.getElementById(`filtro-${campo}`);
-          const valores = [...new Set(produtos.map(p => p[campo]).filter(Boolean))];
-          if (campo !== "btus") valores.sort();
-          valores.forEach(v => select.add(new Option(campo === "btus" ? formatarNumero(v) : v, v)));
-          // filtro com uma opção só não serve para nada
-          select.parentElement.hidden = valores.length < 2;
-        });
-        mostrarProdutos();
+        abrirAba(condicaoAtual);
       } catch (erro) {
         console.warn("Lista de aparelhos:", erro);
+        document.getElementById("abas-produtos").hidden = true;
         document.getElementById("filtros-produtos").hidden = true;
         document.getElementById("status-produtos").textContent =
           "Não conseguimos abrir a lista agora. Chame no WhatsApp que passamos os modelos e preços.";
@@ -780,10 +799,15 @@
       mostrarTodos = true;
       mostrarProdutos();
     });
+    document.getElementById("abas-produtos").addEventListener("click", evento => {
+      const botao = evento.target.closest("[data-condicao]");
+      if (botao) abrirAba(botao.dataset.condicao);
+    });
     document.getElementById("btu-ver-aparelhos").addEventListener("click", evento => {
-      const filtros = document.getElementById("filtros-produtos");
-      filtros.reset();
-      filtros.elements.btus.value = evento.currentTarget.dataset.btus;
+      const btus = Number(evento.currentTarget.dataset.btus);
+      // abre nos novos; se não houver desse tamanho, nos seminovos
+      abrirAba(produtos.some(p => p.btus === btus && !ehSeminovo(p)) ? "Novo" : "Seminovo");
+      document.getElementById("filtro-btus").value = btus;
       mostrarProdutos();
       document.getElementById("aparelhos").scrollIntoView();
     });
