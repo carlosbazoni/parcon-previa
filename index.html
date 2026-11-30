@@ -138,27 +138,29 @@
         <img src="assets/parcon-ar-condicionado/logo.png" alt="Parcon Ar Condicionado" width="300" height="53" class="h-9 md:h-11 w-auto">
       </a>
 
-      <ul class="hidden lg:flex items-center gap-7 font-medium">
+      <ul class="hidden xl:flex items-center gap-7 font-medium">
         <li><a href="#solucoes" class="hover:text-frio">Soluções</a></li>
         <li><a href="#servicos" class="hover:text-frio">Serviços</a></li>
         <li><a href="#aparelhos" class="hover:text-frio">Aparelhos</a></li>
         <li><a href="#calculadora" class="hover:text-frio">Calcular BTUs</a></li>
+        <li><a href="#sobre" class="hover:text-frio">Sobre nós</a></li>
         <li><a href="#duvidas" class="hover:text-frio">Dúvidas</a></li>
         <li><a href="#contato" class="hover:text-frio">Contato</a></li>
         <li><a href="#orcamento" class="botao-zap !py-2.5 !px-5">Pedir orçamento</a></li>
       </ul>
 
-      <button id="menu-botao" type="button" class="lg:hidden p-2 -mr-2 shrink-0"
+      <button id="menu-botao" type="button" class="xl:hidden p-2 -mr-2 shrink-0"
               aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-celular">
         <i data-lucide="menu" aria-hidden="true"></i>
       </button>
     </nav>
 
-    <ul id="menu-celular" hidden class="lg:hidden border-t border-white/15 px-4 py-2 font-medium">
+    <ul id="menu-celular" hidden class="xl:hidden border-t border-white/15 px-4 py-2 font-medium">
       <li><a href="#solucoes" class="block py-3">Soluções</a></li>
       <li><a href="#servicos" class="block py-3">Serviços</a></li>
       <li><a href="#aparelhos" class="block py-3">Aparelhos</a></li>
       <li><a href="#calculadora" class="block py-3">Calcular BTUs</a></li>
+      <li><a href="#sobre" class="block py-3">Sobre nós</a></li>
       <li><a href="#duvidas" class="block py-3">Dúvidas</a></li>
       <li><a href="#contato" class="block py-3">Contato</a></li>
     </ul>
@@ -410,6 +412,29 @@
       </div>
     </section>
 
+    <!-- ================= SOBRE NÓS (texto baseado no site antigo) ================= -->
+    <section id="sobre" data-gelo="claro" class="bg-gelo">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20 grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-start">
+        <div>
+          <p class="rotulo">Sobre nós</p>
+          <h2 class="titulo mb-6">Quem é a Parcon</h2>
+          <div class="space-y-4 text-lg leading-relaxed max-w-2xl">
+            <!-- "16 anos" vem do site antigo. Ajustar quando o ano de fundação for confirmado -->
+            <p>A Parcon Ar Condicionado fica em Londrina, no norte do Paraná, e está há 16 anos no mercado de ar condicionado e sistemas de climatização.</p>
+            <p>Desde o começo, vendemos, instalamos e fazemos a manutenção dos aparelhos. Também cuidamos da limpeza e do combate às bactérias nos equipamentos.</p>
+            <p>Nesse tempo, fornecemos e instalamos sistemas em indústrias, hospitais, centros administrativos, supermercados e residências, com serviços para empresas de várias partes do Brasil.</p>
+            <p>Nossos profissionais são especializados e cada cliente é atendido de forma pessoal, para chegar à solução certa para o seu espaço.</p>
+          </div>
+        </div>
+        <ul class="rounded-2xl bg-white shadow-sm divide-y divide-grafite/10 px-6 font-semibold text-grafite">
+          <li class="flex items-center gap-4 py-5"><i data-lucide="air-vent" class="w-7 h-7 shrink-0 text-petroleo" aria-hidden="true"></i>Split, central e mini central</li>
+          <li class="flex items-center gap-4 py-5"><i data-lucide="badge-check" class="w-7 h-7 shrink-0 text-petroleo" aria-hidden="true"></i>Assistência autorizada Elgin, Gree e Philco</li>
+          <li class="flex items-center gap-4 py-5"><i data-lucide="file-check-2" class="w-7 h-7 shrink-0 text-petroleo" aria-hidden="true"></i>Registro no CREA 5938/2009</li>
+          <li class="flex items-center gap-4 py-5"><i data-lucide="map-pin" class="w-7 h-7 shrink-0 text-petroleo" aria-hidden="true"></i>Rua Paranavaí, 57, Jardim Judith, Londrina</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ================= DÚVIDAS ================= -->
     <section id="duvidas" data-gelo="claro">
       <div class="max-w-3xl mx-auto px-4 py-16 md:py-20">
@@ -494,8 +519,8 @@
     const FUNDO_PADRAO = "misto";
     // Fotos gratuitas (topo: Pexels, processo: Unsplash). Depois de aprovadas, salvar na pasta de imagens
     const FOTOS_FUNDO = {
-      topo: "https://images.pexels.com/photos/38788452/pexels-photo-38788452/free-photo-of-wall-mounted-air-conditioner-in-modern-interior.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      processo: "https://images.unsplash.com/photo-1792799881226-e841c0f9c125?auto=format&fit=crop&q=75&w=1600&h=800",
+      topo: "https://images.pexels.com/photos/38788452/pexels-photo-38788452/free-photo-of-wall-mounted-air-conditioner-in-modern-interior.jpeg?auto=compress&cs=tinysrgb&fm=webp&q=70&w=1200",
+      processo: "https://images.unsplash.com/photo-1792799881226-e841c0f9c125?auto=format&fit=crop&q=45&w=1000&h=500",
     };
 
     // Estimativa de BTUs (regra prática usada no mercado)
@@ -504,17 +529,17 @@
     const TAMANHOS_BTU = [9000, 12000, 18000, 24000, 30000, 36000, 48000, 60000];
 
     const SERVICOS = [
-      { nome: "Venda de aparelhos", opcao: "Comprar um aparelho", foto: "vendas.jpg",
+      { nome: "Venda de aparelhos", opcao: "Comprar um aparelho", foto: "vendas.webp",
         texto: "Aparelhos novos e seminovos de várias marcas. Perguntamos sobre o ambiente para indicar o tamanho certo." },
-      { nome: "Instalação", opcao: "Instalação", foto: "instalacao.jpg",
+      { nome: "Instalação", opcao: "Instalação", foto: "instalacao.webp",
         texto: "Comprou o aparelho? Nossa equipe treinada instala com segurança." },
-      { nome: "Limpeza e higienização", opcao: "Limpeza e higienização", foto: "higienizacao.jpg",
+      { nome: "Limpeza e higienização", opcao: "Limpeza e higienização", foto: "higienizacao.webp",
         texto: "Sem limpeza regular, o aparelho vira um risco para a saúde de quem respira aquele ar." },
-      { nome: "Manutenção", opcao: "Manutenção ou conserto", foto: "manutencao.jpg",
+      { nome: "Manutenção", opcao: "Manutenção ou conserto", foto: "manutencao.webp",
         texto: "Manutenção preventiva e conserto de aparelhos de várias marcas." },
-      { nome: "Assistência autorizada", opcao: "Assistência autorizada", foto: "assistencia.jpg",
+      { nome: "Assistência autorizada", opcao: "Assistência autorizada", foto: "assistencia.webp",
         texto: "Atendimento autorizado Elgin, Gree e Philco, com profissionais treinados." },
-      { nome: "Projetos", opcao: "Projeto de climatização", foto: "projetos.jpg",
+      { nome: "Projetos", opcao: "Projeto de climatização", foto: "projetos.webp",
         texto: "Do sistema central para a sua casa até projetos grandes para empresas." },
     ];
 
