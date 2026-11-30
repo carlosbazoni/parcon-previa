@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcon Ar Condicionado em Londrina | Venda, instalação e manutenção</title>
+  <meta name="description" content="Venda, instalação, limpeza e manutenção de ar condicionado em Londrina, para casas e empresas. Calcule os BTUs e peça orçamento pelo WhatsApp.">
+
+  <!-- Ficha da empresa para o Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HVACBusiness",
+    "name": "Parcon Ar Condicionado",
+    "url": "https://www.parconarcondicionado.com.br/",
+    "telephone": "+55-43-3324-3338",
+    "email": "parcon@sercomtel.com.br",
+    "areaServed": "Londrina",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Paranavaí, 57, Fundos, Jardim Judith",
+      "addressLocality": "Londrina",
+      "addressRegion": "PR",
+      "postalCode": "86061-040",
+      "addressCountry": "BR"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": -23.3089677, "longitude": -51.1787396 }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    // Identidade visual vinda do brief (briefs/parcon-ar-condicionado.md).
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            noite: '#0A2236',             // fundo principal escuro
+            marinho: '#00446D',           // azul escuro do site atual
+            petroleo: '#247D99',          // azul dos botões do site atual
+            'petroleo-escuro': '#1B6279',
+            frio: '#8FDCF5',              // detalhe claro, só sobre fundo escuro
+            gelo: '#EEF5F8',
+            grafite: '#243038',
+            texto: '#43515B',
+            zap: '#25D366',               // verde WhatsApp, sempre com texto escuro
+            'zap-texto': '#062B14',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Barlow', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer components {
+      .titulo  { @apply font-display font-bold uppercase text-4xl md:text-5xl leading-none text-marinho; }
+      .rotulo  { @apply font-semibold uppercase tracking-[0.18em] text-sm text-petroleo-escuro mb-3; }
+      .campo   { @apply w-full border border-grafite/25 rounded-lg px-3 py-3 bg-white text-grafite; }
+      .nome-campo { @apply block font-semibold text-sm text-grafite mb-1; }
+      .botao-zap { @apply inline-flex items-center justify-center gap-2 bg-zap text-zap-texto font-bold rounded-lg px-6 py-3.5 hover:brightness-95; }
+      .botao-azul { @apply inline-flex items-center justify-center gap-2 bg-petroleo text-white font-bold rounded-lg px-6 py-3.5 hover:bg-petroleo-escuro; }
+    }
+  </style>
+  <style>
+    /* Foco sempre visível no teclado */
+    :focus-visible { outline: 3px solid #F5B400; outline-offset: 2px; }
+    /* Evita que o topo fixo cubra o título ao clicar no menu */
+    section[id] { scroll-margin-top: 72px; }
+    summary::-webkit-details-marker { display: none; }
+    /* No celular, links de contato com área de toque maior */
+    @media (max-width: 767px) {
+      #contato li a, footer a { display: inline-block; padding: 10px 0; }
+      #contato ul { margin-top: 0; }
+    }
+    /* Fundos (flocos de gelo e foto): ficam atrás do conteúdo de cada seção */
+    [data-gelo], [data-foto] { position: relative; isolation: isolate; overflow: hidden; }
+    .camada { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .camada svg { position: absolute; transform: translate(-50%, -50%); }
+    .camada img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; }
+    /* No celular a foto vira uma faixa no alto, com o aparelho inteiro à vista,
+       e o texto começa logo abaixo */
+    @media (max-width: 1023px) {
+      #topo { --altura-foto: min(66vw, 360px); }
+      #topo .camada img {
+        height: var(--altura-foto); opacity: .95 !important; mix-blend-mode: normal; object-position: 60% 40%;
+        -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
+        mask-image: linear-gradient(to bottom, #000 68%, transparent);
+      }
+      #topo:has(.camada img) > .relative { padding-top: calc(var(--altura-foto) - 24px); }
+    }
+    /* No computador, a foto do topo fica entre o texto e o formulário, sumindo nas bordas */
+    @media (min-width: 1024px) {
+      #topo .camada img {
+        width: 68%; margin-left: 12%; object-position: 55% 30%;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 45%, #000 85%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 45%, #000 85%, transparent);
+      }
+    }
+    @media (max-width: 767px) { .camada svg { width: calc(var(--lado) * .6); height: calc(var(--lado) * .6); } }
+    /* Garante que "hidden" vença as classes dos botões */
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body class="font-sans text-texto antialiased bg-white pb-[72px] md:pb-0">
+
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:top-2 focus:left-2 focus:bg-white focus:px-4 focus:py-2 focus:rounded">
+    Pular para o conteúdo
+  </a>
+
+  <!-- ================= FAIXA DE CONTATO (computador) ================= -->
+  <div class="hidden md:block bg-gelo text-sm text-grafite">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex justify-between gap-4">
+      <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-petroleo" aria-hidden="true"></i> Rua Paranavaí, 57, Jardim Judith, Londrina/PR</p>
+      <p class="flex items-center gap-6">
+        <a href="tel:+554333243338" class="flex items-center gap-2 font-semibold hover:underline"><i data-lucide="phone" class="w-4 h-4 text-petroleo" aria-hidden="true"></i> (43) 3324-3338</a>
+        <a href="mailto:parcon@sercomtel.com.br" class="flex items-center gap-2 hover:underline"><i data-lucide="mail" class="w-4 h-4 text-petroleo" aria-hidden="true"></i> parcon@sercomtel.com.br</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= TOPO ================= -->
+  <header class="sticky top-0 z-50 bg-noite text-white border-b border-white/10">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 py-3" aria-label="Navegação principal">
+      <a href="#topo" class="shrink-0">
+        <img src="assets/parcon-ar-condicionado/logo.png" alt="Parcon Ar Condicionado" width="300" height="53" class="h-9 md:h-11 w-auto">
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-7 font-medium">
+        <li><a href="#solucoes" class="hover:text-frio">Soluções</a></li>
+        <li><a href="#servicos" class="hover:text-frio">Serviços</a></li>
+        <li><a href="#aparelhos" class="hover:text-frio">Aparelhos</a></li>
+        <li><a href="#calculadora" class="hover:text-frio">Calcular BTUs</a></li>
+        <li><a href="#duvidas" class="hover:text-frio">Dúvidas</a></li>
+        <li><a href="#contato" class="hover:text-frio">Contato</a></li>
+        <li><a href="#orcamento" class="botao-zap !py-2.5 !px-5">Pedir orçamento</a></li>
+      </ul>
+
+      <button id="menu-botao" type="button" class="lg:hidden p-2 -mr-2 shrink-0"
+              aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-celular">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+    </nav>
+
+    <ul id="menu-celular" hidden class="lg:hidden border-t border-white/15 px-4 py-2 font-medium">
+      <li><a href="#solucoes" class="block py-3">Soluções</a></li>
+      <li><a href="#servicos" class="block py-3">Serviços</a></li>
+      <li><a href="#aparelhos" class="block py-3">Aparelhos</a></li>
+      <li><a href="#calculadora" class="block py-3">Calcular BTUs</a></li>
+      <li><a href="#duvidas" class="block py-3">Dúvidas</a></li>
+      <li><a href="#contato" class="block py-3">Contato</a></li>
+    </ul>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ================= ABERTURA ================= -->
+    <section id="topo" data-gelo="escuro" data-foto="0.42" data-foto-nome="topo" class="bg-gradient-to-br from-noite via-marinho to-petroleo-escuro text-white">
+      <div class="relative max-w-6xl mx-auto px-4 py-12 md:py-20 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-start">
+        <div class="lg:pt-6">
+          <p class="font-semibold uppercase tracking-[0.18em] text-sm text-frio mb-4">Londrina/PR</p>
+          <h1 class="font-display font-bold uppercase text-5xl md:text-7xl leading-[0.95] mb-6">
+            Ar condicionado para sua casa e sua empresa
+          </h1>
+          <p class="text-lg md:text-xl text-white/90 max-w-xl mb-8">
+            Vendemos, instalamos, limpamos e consertamos. Chame a Parcon e receba um orçamento.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 mb-10">
+            <a data-whatsapp href="#" target="_blank" rel="noopener" class="botao-zap text-lg">
+              <svg data-icone-whatsapp class="w-6 h-6" aria-hidden="true"></svg> Chamar no WhatsApp
+            </a>
+            <a href="#calculadora" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 font-bold text-lg rounded-lg px-6 py-3 hover:bg-white/10">
+              <i data-lucide="calculator" class="w-5 h-5" aria-hidden="true"></i> Qual aparelho preciso?
+            </a>
+          </div>
+          <ul class="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-3 max-w-xl text-sm sm:text-base leading-snug">
+            <li class="flex items-center gap-3"><i data-lucide="badge-check" class="w-5 h-5 text-frio shrink-0" aria-hidden="true"></i> Autorizada Elgin, Gree e Philco</li>
+            <li class="flex items-center gap-3"><i data-lucide="file-check-2" class="w-5 h-5 text-frio shrink-0" aria-hidden="true"></i> Registro CREA 5938/2009</li>
+            <li class="flex items-center gap-3"><i data-lucide="air-vent" class="w-5 h-5 text-frio shrink-0" aria-hidden="true"></i> Aparelhos novos e seminovos</li>
+            <li class="flex items-center gap-3"><i data-lucide="building-2" class="w-5 h-5 text-frio shrink-0" aria-hidden="true"></i> Projetos de pequeno a grande porte</li>
+          </ul>
+        </div>
+
+        <!-- Orçamento: não grava nada, só monta a mensagem do WhatsApp -->
+        <section id="orcamento" aria-labelledby="titulo-orcamento">
+          <form id="form-orcamento" novalidate class="bg-white text-texto rounded-2xl shadow-2xl p-6 md:p-7">
+            <h2 id="titulo-orcamento" class="font-display font-bold uppercase text-3xl text-marinho mb-1">Peça um orçamento</h2>
+            <p class="text-sm mb-5">A mensagem abre pronta no seu WhatsApp. É só enviar.</p>
+
+            <fieldset class="mb-4">
+              <legend class="nome-campo">É para onde?</legend>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="tipo" value="Casa" checked class="peer sr-only">
+                  <span class="block text-center rounded-lg border border-grafite/25 py-2.5 font-semibold peer-checked:bg-marinho peer-checked:text-white peer-checked:border-marinho peer-focus-visible:ring-4 peer-focus-visible:ring-amber-400">Casa</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="tipo" value="Empresa" class="peer sr-only">
+                  <span class="block text-center rounded-lg border border-grafite/25 py-2.5 font-semibold peer-checked:bg-marinho peer-checked:text-white peer-checked:border-marinho peer-focus-visible:ring-4 peer-focus-visible:ring-amber-400">Empresa</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label for="campo-servico" class="nome-campo">O que você precisa?</label>
+            <select id="campo-servico" name="servico" required aria-describedby="erro-orcamento" class="campo mb-4">
+              <option value="">Escolha o serviço</option>
+              <option>Comprar um aparelho</option>
+              <option>Instalação</option>
+              <option>Limpeza e higienização</option>
+              <option>Manutenção ou conserto</option>
+              <option>Assistência autorizada</option>
+              <option>Projeto de climatização</option>
+            </select>
+
+            <div class="grid sm:grid-cols-2 gap-x-3">
+              <div>
+                <label for="campo-nome" class="nome-campo">Seu nome</label>
+                <input id="campo-nome" name="nome" type="text" autocomplete="name" class="campo mb-4">
+              </div>
+              <div>
+                <label for="campo-local" class="nome-campo">Bairro ou cidade</label>
+                <input id="campo-local" name="local" type="text" autocomplete="address-level3" class="campo mb-4">
+              </div>
+            </div>
+
+            <label for="campo-detalhes" class="nome-campo">Marca, BTUs ou problema (opcional)</label>
+            <textarea id="campo-detalhes" name="detalhes" rows="2" class="campo mb-4"></textarea>
+
+            <p id="erro-orcamento" role="alert" hidden class="text-red-700 text-sm font-semibold mb-3">Escolha o serviço para continuar.</p>
+
+            <button type="submit" class="botao-azul w-full text-lg">Enviar pelo WhatsApp</button>
+            <p id="aviso-orcamento" role="status" hidden class="text-sm mt-3">
+              Não abriu? <a id="link-orcamento" href="#" target="_blank" rel="noopener" class="underline font-semibold text-marinho">Toque aqui para abrir o WhatsApp</a>.
+            </p>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================= MARCAS ================= -->
+    <section data-gelo="claro" aria-label="Marcas com assistência autorizada" class="border-b border-grafite/10">
+      <div class="max-w-6xl mx-auto px-4 py-7 flex flex-col md:flex-row items-center justify-center gap-3 md:gap-12 text-center">
+        <p class="font-semibold text-grafite">Assistência técnica autorizada</p>
+        <ul class="flex gap-10 font-display font-bold uppercase text-4xl text-marinho">
+          <li>Elgin</li><li>Gree</li><li>Philco</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= SOLUÇÕES: casa e empresa ================= -->
+    <section id="solucoes" data-gelo="claro">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+      <p class="rotulo">Soluções</p>
+      <h2 class="titulo mb-10">Onde você precisa de ar?</h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="rounded-2xl bg-gelo p-7 md:p-9 flex flex-col">
+          <i data-lucide="house" class="w-9 h-9 text-petroleo mb-4" aria-hidden="true"></i>
+          <h3 class="font-display font-bold uppercase text-3xl text-grafite mb-5">Na sua casa</h3>
+          <ul class="space-y-3 mb-8 grow">
+            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-petroleo shrink-0 mt-0.5" aria-hidden="true"></i> Venda de aparelhos novos e seminovos</li>
+            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-petroleo shrink-0 mt-0.5" aria-hidden="true"></i> Instalação, inclusive de aparelho que você já tem</li>
+            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-petroleo shrink-0 mt-0.5" aria-hidden="true"></i> Limpeza e higienização para cuidar da saúde da família</li>
+            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-petroleo shrink-0 mt-0.5" aria-hidden="true"></i> Conserto e manutenção de várias marcas</li>
+          </ul>
+          <a data-whatsapp="Olá! Vim pelo site da Parcon. Preciso de ar condicionado para minha casa." href="#" target="_blank" rel="noopener" class="botao-azul self-start">Orçamento para casa</a>
+        </article>
+
+        <article class="rounded-2xl bg-noite text-white p-7 md:p-9 flex flex-col">
+          <i data-lucide="factory" class="w-9 h-9 text-frio mb-4" aria-hidden="true"></i>
+          <h3 class="font-display font-bold uppercase text-3xl mb-5">Na sua empresa</h3>
+          <ul class="space-y-3 mb-6 grow">
+            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-frio shrink-0 mt-0.5" aria-hidden="true"></i> Projetos de climatização</li>
+            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-frio shrink-0 mt-0.5" aria-hidden="true"></i> Split, central e mini central</li>
+            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-frio shrink-0 mt-0.5" aria-hidden="true"></i> Manutenção preventiva e corretiva</li>
+            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-frio shrink-0 mt-0.5" aria-hidden="true"></i> Limpeza e combate a bactérias nos aparelhos</li>
+          </ul>
+          <p class="text-white/80 text-sm mb-8 border-t border-white/15 pt-4">Já atendemos indústrias, hospitais, supermercados e centros administrativos.</p>
+          <a data-whatsapp="Olá! Vim pelo site da Parcon. Preciso de climatização para minha empresa." href="#" target="_blank" rel="noopener" class="botao-zap self-start">Orçamento para empresa</a>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVIÇOS ================= -->
+    <section id="servicos" data-gelo="claro" class="bg-gelo">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+        <p class="rotulo">Serviços</p>
+        <h2 class="titulo mb-10">O que fazemos</h2>
+        <ul id="lista-servicos" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></ul>
+        <noscript><p>Venda, instalação, higienização, manutenção, assistência autorizada e projetos. Ligue (43) 3324-3338.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ================= APARELHOS (lista vem do produtos.csv) ================= -->
+    <section id="aparelhos" data-gelo="claro">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+        <p class="rotulo">Aparelhos</p>
+        <h2 class="titulo mb-4">Modelos e preços</h2>
+        <p class="mb-6 max-w-xl">Escolha pela marca ou pelo tamanho e chame no WhatsApp. Os preços podem mudar, e o valor com instalação passamos na conversa.</p>
+
+        <form id="filtros-produtos" class="flex gap-2 md:gap-4 max-w-2xl mb-4 [&>div]:flex-1" aria-label="Filtrar aparelhos">
+          <div>
+            <label for="filtro-marca" class="nome-campo">Marca</label>
+            <select id="filtro-marca" name="marca" class="campo !px-2 md:!px-3"><option value="">Todas</option></select>
+          </div>
+          <div>
+            <label for="filtro-btus" class="nome-campo">BTUs</label>
+            <select id="filtro-btus" name="btus" class="campo !px-2 md:!px-3"><option value="">Todos</option></select>
+          </div>
+          <div>
+            <label for="filtro-condicao" class="nome-campo">Condição</label>
+            <select id="filtro-condicao" name="condicao" class="campo !px-2 md:!px-3"><option value="">Todos</option></select>
+          </div>
+        </form>
+
+        <p id="status-produtos" role="status" class="mb-4 text-sm font-semibold">Carregando aparelhos...</p>
+        <ul id="lista-produtos" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5"></ul>
+
+        <div class="text-center mt-8">
+          <button id="ver-mais-produtos" type="button" hidden class="botao-azul">Ver todos os aparelhos</button>
+          <a id="whatsapp-produtos" hidden data-whatsapp="Olá! Vim pelo site da Parcon e quero saber os preços dos aparelhos." href="#" target="_blank" rel="noopener" class="botao-zap">Pedir preços no WhatsApp</a>
+        </div>
+        <noscript><p>Chame no WhatsApp (43) 99908-6523 para ver modelos e preços.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ================= CALCULADORA ================= -->
+    <section id="calculadora" data-gelo="claro" class="bg-gelo">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+      <div class="grid lg:grid-cols-2 gap-10 items-start">
+        <div>
+          <p class="rotulo">Calculadora</p>
+          <h2 class="titulo mb-4">Qual aparelho combina com seu ambiente?</h2>
+          <p class="mb-8 max-w-md">Responda quatro perguntas e veja uma estimativa em BTUs. A nossa equipe confirma antes da compra.</p>
+
+          <form id="form-btu" novalidate class="grid grid-cols-2 gap-4 max-w-md">
+            <div class="col-span-2">
+              <label for="btu-area" class="nome-campo">Tamanho do ambiente em m²</label>
+              <input id="btu-area" name="area" type="number" inputmode="decimal" min="1" max="500" placeholder="Ex.: 15" aria-describedby="erro-btu" class="campo">
+            </div>
+            <div class="col-span-2">
+              <label for="btu-sol" class="nome-campo">O ambiente pega sol forte?</label>
+              <select id="btu-sol" name="sol" class="campo">
+                <option value="600">Pouco ou nenhum</option>
+                <option value="800">Sim, boa parte do dia</option>
+              </select>
+            </div>
+            <div>
+              <label for="btu-pessoas" class="nome-campo">Pessoas</label>
+              <input id="btu-pessoas" name="pessoas" type="number" inputmode="numeric" min="1" max="100" value="2" class="campo">
+            </div>
+            <div>
+              <label for="btu-aparelhos" class="nome-campo">TVs e computadores</label>
+              <input id="btu-aparelhos" name="aparelhos" type="number" inputmode="numeric" min="0" max="100" value="1" class="campo">
+            </div>
+            <p id="erro-btu" role="alert" hidden class="col-span-2 text-red-700 text-sm font-semibold">Informe um tamanho entre 1 e 500 m².</p>
+            <button type="submit" class="botao-azul col-span-2">Calcular</button>
+          </form>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-marinho to-noite text-white p-8 md:p-10 text-center" aria-live="polite">
+          <i data-lucide="thermometer-snowflake" class="w-10 h-10 text-frio mx-auto mb-4" aria-hidden="true"></i>
+          <p class="uppercase tracking-[0.18em] text-sm text-frio">Aparelho sugerido</p>
+          <p id="btu-resultado" class="font-display font-bold text-7xl md:text-8xl leading-none my-4 tabular-nums">?</p>
+          <p id="btu-explicacao" class="text-white/85 mb-6">Preencha o formulário para ver o resultado.</p>
+          <a id="btu-whatsapp" hidden href="#" target="_blank" rel="noopener" class="botao-zap">Pedir este aparelho</a>
+          <button id="btu-ver-aparelhos" type="button" hidden class="block mx-auto mt-3 min-h-[44px] font-bold underline underline-offset-4">Ver aparelhos desse tamanho</button>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= COMO FUNCIONA ================= -->
+    <section data-gelo="escuro" data-foto="0.22" data-foto-nome="processo" class="bg-noite text-white">
+      <div class="max-w-6xl mx-auto px-4 py-16">
+        <h2 class="font-display font-bold uppercase text-4xl md:text-5xl mb-10">Como funciona</h2>
+        <ol class="grid md:grid-cols-3 gap-8">
+          <li class="border-t-2 border-frio pt-5">
+            <span class="font-display font-bold text-3xl text-frio">1</span>
+            <h3 class="font-bold text-xl mt-2 mb-2">Você chama</h3>
+            <p class="text-white/80">Diga o serviço e o bairro. Uma foto do aparelho ou do local ajuda bastante.</p>
+          </li>
+          <li class="border-t-2 border-frio pt-5">
+            <span class="font-display font-bold text-3xl text-frio">2</span>
+            <h3 class="font-bold text-xl mt-2 mb-2">Combinamos o orçamento</h3>
+            <p class="text-white/80">Marcamos um horário para entender o que você precisa e passar o valor.</p>
+          </li>
+          <li class="border-t-2 border-frio pt-5">
+            <span class="font-display font-bold text-3xl text-frio">3</span>
+            <h3 class="font-bold text-xl mt-2 mb-2">Fazemos o serviço</h3>
+            <p class="text-white/80">Nossa equipe treinada cuida da instalação, limpeza ou conserto.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= DÚVIDAS ================= -->
+    <section id="duvidas" data-gelo="claro">
+      <div class="max-w-3xl mx-auto px-4 py-16 md:py-20">
+      <p class="rotulo">Dúvidas</p>
+      <h2 class="titulo mb-8">Perguntas comuns</h2>
+      <div id="lista-duvidas" class="divide-y divide-grafite/15 border-y border-grafite/15"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section id="contato" data-gelo="claro" class="bg-gelo">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20 grid md:grid-cols-2 gap-10">
+        <div>
+          <p class="rotulo">Contato</p>
+          <h2 class="titulo mb-6">Fale com a gente</h2>
+          <ul class="space-y-4 text-lg text-grafite">
+            <li><span class="block text-sm font-semibold text-texto">WhatsApp</span>
+              <a data-whatsapp href="#" target="_blank" rel="noopener" class="underline underline-offset-4">(43) 99908-6523</a></li>
+            <li><span class="block text-sm font-semibold text-texto">Telefone</span>
+              <a href="tel:+554333243338" class="underline underline-offset-4">(43) 3324-3338</a></li>
+            <li><span class="block text-sm font-semibold text-texto">E-mail</span>
+              <a href="mailto:parcon@sercomtel.com.br" class="underline underline-offset-4 break-all">parcon@sercomtel.com.br</a></li>
+            <li><span class="block text-sm font-semibold text-texto">Endereço</span>
+              <address class="not-italic">Rua Paranavaí, 57, Fundos<br>Jardim Judith, Londrina/PR<br>CEP 86061-040</address></li>
+          </ul>
+          <a id="link-mapa" href="#" target="_blank" rel="noopener" class="botao-azul mt-7">
+            <i data-lucide="map-pin" class="w-5 h-5" aria-hidden="true"></i> Como chegar
+          </a>
+        </div>
+        <iframe id="mapa" title="Mapa com a localização da Parcon" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="w-full h-80 md:h-full min-h-[320px] rounded-2xl border-0 bg-white"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="bg-noite text-white/80 text-sm">
+    <div class="max-w-6xl mx-auto px-4 py-8 md:pr-24 flex flex-col md:flex-row gap-3 justify-between">
+      <p>&copy; <span id="ano"></span> Parcon Ar Condicionado. Londrina/PR. CREA 5938/2009.</p>
+      <a href="https://www.facebook.com/Parcon-Ar-Condicionado-435363243228521" target="_blank" rel="noopener" class="underline underline-offset-4">Facebook</a>
+    </div>
+  </footer>
+
+  <!-- Barra fixa no celular -->
+  <nav aria-label="Atalhos de contato" class="md:hidden fixed bottom-0 inset-x-0 z-50 grid grid-cols-[1fr_1.6fr] gap-2 p-3 bg-white border-t border-grafite/15">
+    <a href="tel:+554333243338" class="inline-flex items-center justify-center gap-2 border-2 border-marinho text-marinho font-bold rounded-lg py-2.5">
+      <i data-lucide="phone" class="w-5 h-5" aria-hidden="true"></i> Ligar
+    </a>
+    <a data-whatsapp href="#" target="_blank" rel="noopener" class="botao-zap !py-2.5">
+      <svg data-icone-whatsapp class="w-5 h-5" aria-hidden="true"></svg> WhatsApp
+    </a>
+  </nav>
+
+  <!-- Botão flutuante no computador -->
+  <a data-whatsapp href="#" target="_blank" rel="noopener" aria-label="Falar com a Parcon no WhatsApp"
+     class="hidden md:block fixed bottom-6 right-6 z-40 bg-zap text-zap-texto rounded-full p-4 shadow-xl hover:brightness-95">
+    <svg data-icone-whatsapp class="w-7 h-7" aria-hidden="true"></svg>
+  </a>
+
+  <!-- Seletor de fundo: só aparece com ?comparar no endereço. Remover depois da escolha -->
+  <div id="comparador" hidden role="group" aria-label="Comparar fundos"
+       class="fixed left-1/2 -translate-x-1/2 whitespace-nowrap bottom-[84px] md:bottom-4 z-[55]flex items-center gap-1 rounded-full bg-white shadow-xl border border-grafite/20 p-1.5 text-sm font-bold text-grafite">
+    <span class="pl-2 pr-1">Fundo:</span>
+    <button type="button" data-escolha="gelo" class="rounded-full px-3 py-1.5">Gelo</button>
+    <button type="button" data-escolha="foto" class="rounded-full px-3 py-1.5">Foto</button>
+    <button type="button" data-escolha="misto" class="rounded-full px-3 py-1.5">Mistura</button>
+  </div>
+
+  <script>
+    // ===================== CONFIGURAÇÃO =====================
+    const WHATSAPP_NUMERO = "5543999086523";   // DDI + DDD + número, só dígitos
+    const WHATSAPP_MENSAGEM = "Olá! Vim pelo site da Parcon e gostaria de um orçamento.";
+    const BUSCA_MAPA = "Parcon - Ar-Condicionado, Rua Paranavaí 57, Londrina";   // nome do perfil no Google Maps
+    const LINK_PERFIL_MAPA = "https://www.google.com/maps/search/?api=1&query=Parcon+Ar-Condicionado+Londrina";
+    const PASTA_IMAGENS = "assets/parcon-ar-condicionado/";
+
+    // Lista de aparelhos: um arquivo CSV (planilha). Para usar o Google Planilhas,
+    // publicar a planilha como CSV e colar o link aqui
+    const PLANILHA_PRODUTOS = PASTA_IMAGENS + "produtos.csv";
+    const PRODUTOS_NA_PRIMEIRA_TELA = 8;
+
+    // Fundo do site: "gelo", "foto" ou "misto"
+    const FUNDO_PADRAO = "misto";
+    // Fotos gratuitas (topo: Pexels, processo: Unsplash). Depois de aprovadas, salvar na pasta de imagens
+    const FOTOS_FUNDO = {
+      topo: "https://images.pexels.com/photos/38788452/pexels-photo-38788452/free-photo-of-wall-mounted-air-conditioner-in-modern-interior.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      processo: "https://images.unsplash.com/photo-1792799881226-e841c0f9c125?auto=format&fit=crop&q=75&w=1600&h=800",
+    };
+
+    // Estimativa de BTUs (regra prática usada no mercado)
+    const BTU_POR_PESSOA_EXTRA = 600;
+    const BTU_POR_APARELHO = 600;
+    const TAMANHOS_BTU = [9000, 12000, 18000, 24000, 30000, 36000, 48000, 60000];
+
+    const SERVICOS = [
+      { nome: "Venda de aparelhos", opcao: "Comprar um aparelho", foto: "vendas.jpg",
+        texto: "Aparelhos novos e seminovos de várias marcas. Perguntamos sobre o ambiente para indicar o tamanho certo." },
+      { nome: "Instalação", opcao: "Instalação", foto: "instalacao.jpg",
+        texto: "Comprou o aparelho? Nossa equipe treinada instala com segurança." },
+      { nome: "Limpeza e higienização", opcao: "Limpeza e higienização", foto: "higienizacao.jpg",
+        texto: "Sem limpeza regular, o aparelho vira um risco para a saúde de quem respira aquele ar." },
+      { nome: "Manutenção", opcao: "Manutenção ou conserto", foto: "manutencao.jpg",
+        texto: "Manutenção preventiva e conserto de aparelhos de várias marcas." },
+      { nome: "Assistência autorizada", opcao: "Assistência autorizada", foto: "assistencia.jpg",
+        texto: "Atendimento autorizado Elgin, Gree e Philco, com profissionais treinados." },
+      { nome: "Projetos", opcao: "Projeto de climatização", foto: "projetos.jpg",
+        texto: "Do sistema central para a sua casa até projetos grandes para empresas." },
+    ];
+
+    const DUVIDAS = [
+      ["Vocês instalam um aparelho que eu já tenho?", "Sim. Se você já tem o aparelho, fazemos a instalação."],
+      ["Vocês vendem aparelho usado?", "Vendemos novos e seminovos. O estoque muda, então pergunte o que está disponível."],
+      ["Quando devo chamar para limpar o ar?", "Depende do uso. Cheiro ruim, pouco vento ou pingos são sinais de que vale chamar logo."],
+      ["O que mando para receber o orçamento?", "O serviço que precisa, o bairro e, se souber, a marca e os BTUs. Uma foto ajuda."],
+      ["Vocês atendem empresas?", "Sim. Atendemos casas e empresas, com experiência em indústrias, hospitais, supermercados e centros administrativos."],
+    ];
+
+    const ICONE_WHATSAPP = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z";
+
+    // ===================== UTILITÁRIOS =====================
+    function montarLinkWhatsapp(mensagem) {
+      return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+    }
+    const formatarNumero = n => n.toLocaleString("pt-BR");
+
+    // ===================== SERVIÇOS E DÚVIDAS =====================
+    function montarServicos() {
+      document.getElementById("lista-servicos").innerHTML = SERVICOS.map(s => `
+        <li class="flex sm:flex-col rounded-2xl overflow-hidden bg-white shadow-sm">
+          <!-- no celular a foto fica ao lado do texto, para a lista não ficar comprida -->
+          <div class="w-28 shrink-0 sm:w-auto sm:aspect-[4/3] bg-white overflow-hidden relative">
+            <!-- scale esconde a borda preta que as fotos atuais têm -->
+            <img src="${PASTA_IMAGENS}${s.foto}" alt="Foto ilustrativa do serviço: ${s.nome}"
+                 loading="lazy" width="900" height="674" class="absolute inset-0 w-full h-full object-cover scale-[1.08] sm:scale-[1.05]"
+                 onerror="this.remove()">
+          </div>
+          <div class="p-4 sm:p-6 flex flex-col grow border-l sm:border-l-0 sm:border-t border-grafite/10">
+            <h3 class="font-display font-bold uppercase text-xl sm:text-2xl leading-tight text-grafite mb-1 sm:mb-2">${s.nome}</h3>
+            <p class="text-[15px] sm:text-base leading-snug sm:leading-normal mb-1 sm:mb-3 grow">${s.texto}</p>
+            <a href="${montarLinkWhatsapp(`Olá! Vim pelo site da Parcon. Preciso de: ${s.opcao}.`)}"
+               target="_blank" rel="noopener" aria-label="Pedir orçamento de ${s.nome} pelo WhatsApp"
+               class="inline-flex self-start items-center gap-1 min-h-[44px] font-bold text-petroleo-escuro hover:underline underline-offset-4">
+              Pedir orçamento <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </li>`).join("");
+    }
+
+    function montarDuvidas() {
+      document.getElementById("lista-duvidas").innerHTML = DUVIDAS.map(([pergunta, resposta]) => `
+        <details class="group py-1">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none py-4 font-bold text-lg text-grafite">
+            ${pergunta}
+            <i data-lucide="plus" class="w-5 h-5 text-petroleo shrink-0 transition-transform group-open:rotate-45" aria-hidden="true"></i>
+          </summary>
+          <p class="pb-4">${resposta}</p>
+        </details>`).join("");
+    }
+
+    // ===================== ORÇAMENTO =====================
+    document.getElementById("form-orcamento").addEventListener("submit", evento => {
+      evento.preventDefault();
+      const campos = evento.currentTarget.elements;
+      const servico = campos.servico.value;
+
+      document.getElementById("erro-orcamento").hidden = Boolean(servico);
+      campos.servico.setAttribute("aria-invalid", String(!servico));
+      if (!servico) { campos.servico.focus(); return; }
+
+      const nome = campos.nome.value.trim();
+      const local = campos.local.value.trim();
+      const detalhes = campos.detalhes.value.trim();
+      const mensagem = [
+        "Olá! Vim pelo site da Parcon e quero um orçamento.",
+        nome && `Nome: ${nome}`,
+        `Para: ${campos.tipo.value}`,
+        `Serviço: ${servico}`,
+        local && `Local: ${local}`,
+        detalhes && `Detalhes: ${detalhes}`,
+      ].filter(Boolean).join("\n");
+
+      const link = montarLinkWhatsapp(mensagem);
+      document.getElementById("link-orcamento").href = link;
+      document.getElementById("aviso-orcamento").hidden = false;
+      window.open(link, "_blank", "noopener");
+    });
+
+    // ===================== CALCULADORA DE BTUs =====================
+    document.getElementById("form-btu").addEventListener("submit", evento => {
+      evento.preventDefault();
+      const campos = evento.currentTarget.elements;
+      const area = Number(campos.area.value);
+      const valido = area >= 1 && area <= 500;
+
+      document.getElementById("erro-btu").hidden = valido;
+      campos.area.setAttribute("aria-invalid", String(!valido));
+      if (!valido) { campos.area.focus(); return; }
+
+      const pessoas = Math.max(1, Math.round(Number(campos.pessoas.value) || 1));
+      const aparelhos = Math.max(0, Math.round(Number(campos.aparelhos.value) || 0));
+      const total = Math.round(area * Number(campos.sol.value)
+        + (pessoas - 1) * BTU_POR_PESSOA_EXTRA
+        + aparelhos * BTU_POR_APARELHO);
+      const sugerido = TAMANHOS_BTU.find(t => t >= total);
+
+      const resultado = document.getElementById("btu-resultado");
+      const explicacao = document.getElementById("btu-explicacao");
+      const botao = document.getElementById("btu-whatsapp");
+
+      resultado.textContent = sugerido ? formatarNumero(sugerido) : "Projeto";
+      explicacao.textContent = sugerido
+        ? `BTUs. Sua necessidade estimada é de ${formatarNumero(total)} BTUs. Confirme com a nossa equipe.`
+        : `Sua necessidade estimada é de ${formatarNumero(total)} BTUs. Para esse tamanho, o ideal é um projeto.`;
+      botao.textContent = sugerido ? "Pedir este aparelho" : "Pedir um projeto";
+      botao.href = montarLinkWhatsapp(
+        `Olá! Usei a calculadora do site da Parcon.\nAmbiente: ${area} m², ${pessoas} pessoa(s), ${aparelhos} TV(s) ou computador(es).\n`
+        + `Estimativa: ${formatarNumero(total)} BTUs.` + (sugerido ? ` Aparelho sugerido: ${formatarNumero(sugerido)} BTUs.` : ""));
+      botao.hidden = false;
+
+      // só oferece a vitrine se houver aparelho do tamanho sugerido
+      const verAparelhos = document.getElementById("btu-ver-aparelhos");
+      verAparelhos.hidden = !produtos.some(p => p.btus === sugerido);
+      verAparelhos.dataset.btus = sugerido || "";
+    });
+
+    // ===================== APARELHOS =====================
+    let produtos = [];
+    let mostrarTodos = false;
+
+    // Lê o CSV, inclusive campos entre aspas (o Google Planilhas usa quando há vírgula)
+    function lerCsv(texto) {
+      const primeiraLinha = texto.split("\n")[0];
+      const separador = primeiraLinha.includes(";") ? ";" : ",";
+      const linhas = [];
+      let linha = [], campo = "", entreAspas = false;
+      for (let i = 0; i < texto.length; i++) {
+        const c = texto[i];
+        if (entreAspas) {
+          if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
+          else if (c === '"') entreAspas = false;
+          else campo += c;
+        } else if (c === '"') entreAspas = true;
+        else if (c === separador) { linha.push(campo); campo = ""; }
+        else if (c === "\n") { linha.push(campo); linhas.push(linha); linha = []; campo = ""; }
+        else if (c !== "\r") campo += c;
+      }
+      if (campo || linha.length) { linha.push(campo); linhas.push(linha); }
+
+      // a primeira linha dá o nome das colunas (sem acento e em minúsculas)
+      const colunas = (linhas.shift() || []).map(nome =>
+        nome.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""));
+      return linhas.map(valores =>
+        Object.fromEntries(colunas.map((nome, i) => [nome, (valores[i] || "").trim()])));
+    }
+
+    // Aceita "2229", "2.229" ou "R$ 2.229,00". Vazio vira "Sob consulta"
+    function lerPreco(texto) {
+      let limpo = texto.replace(/[^\d.,]/g, "");
+      if (limpo.includes(",")) limpo = limpo.replace(/\./g, "").replace(",", ".");
+      else if (/^\d{1,3}(\.\d{3})+$/.test(limpo)) limpo = limpo.replace(/\./g, "");
+      const valor = Number(limpo);
+      return valor > 0 ? valor : null;
+    }
+
+    const escaparHtml = texto => String(texto).replace(/[&<>"']/g,
+      c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    // Desenho usado enquanto o produto não tem foto própria
+    const DESENHO_APARELHO = `
+      <svg viewBox="0 0 200 130" class="w-full h-full" aria-hidden="true">
+        <rect x="16" y="24" width="168" height="58" rx="14" fill="#fff" stroke="#C9D6DE" stroke-width="1.5"/>
+        <path d="M18 62 H182 V68 Q182 81 168 81 H32 Q18 81 18 68 Z" fill="#E6EEF2"/>
+        <rect x="32" y="69" width="136" height="6" rx="3" fill="#3C4B55"/>
+        <rect x="142" y="40" width="26" height="12" rx="3" fill="#EEF5F8"/>
+        <circle cx="149" cy="46" r="2.5" fill="#247D99"/>
+        <g fill="none" stroke="#6FC3DE" stroke-width="3" stroke-linecap="round">
+          <path d="M52 90 q-4 12 -14 20"/><path d="M82 92 q-2 14 -8 24"/>
+          <path d="M118 92 q2 14 8 24"/><path d="M148 90 q4 12 14 20"/>
+        </g>
+      </svg>`;
+
+    function montarCartaoProduto(p) {
+      const nome = `${p.marca} ${p.modelo}`;
+      const detalhes = [p.ciclo, p.tecnologia, p.voltagem].filter(Boolean).join(" · ");
+      const preco = p.preco
+        ? p.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+        : "Sob consulta";
+      const mensagem = [
+        "Olá! Vim pelo site da Parcon e tenho interesse neste aparelho:",
+        `${nome}, ${formatarNumero(p.btus)} BTUs, ${detalhes} (${p.condicao})`,
+        p.preco ? `Preço no site: ${preco}. Está disponível?` : "Qual é o preço? Está disponível?",
+      ].join("\n");
+      const foto = p.foto && (p.foto.startsWith("http") ? p.foto : PASTA_IMAGENS + p.foto);
+      const seminovo = p.condicao.toLowerCase() === "seminovo";
+
+      return `
+        <li class="flex flex-col rounded-2xl overflow-hidden bg-white border border-grafite/10 shadow-sm">
+          <div class="relative aspect-square bg-white border-b border-grafite/10">
+            ${foto
+              // se a foto não abrir, entra o desenho no lugar
+              ? `<img src="${escaparHtml(foto)}" alt="${escaparHtml(nome)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain p-3" onerror="this.outerHTML = DESENHO_APARELHO">`
+              : DESENHO_APARELHO}
+            <span class="absolute top-2 left-2 rounded-full px-2.5 py-0.5 text-xs font-bold ${seminovo ? "bg-amber-200 text-amber-950" : "bg-marinho text-white"}">${escaparHtml(p.condicao)}</span>
+          </div>
+          <div class="p-3 md:p-4 flex flex-col grow">
+            <p class="text-xs font-bold uppercase tracking-wider text-petroleo-escuro">${escaparHtml(p.marca)}</p>
+            <h3 class="font-bold text-grafite leading-snug">${escaparHtml(p.modelo)}</h3>
+            <p class="font-display font-bold text-2xl text-marinho leading-tight mt-1">${formatarNumero(p.btus)} BTUs</p>
+            <p class="text-sm leading-snug mb-3 grow">${escaparHtml(detalhes)}</p>
+            <p class="font-bold text-grafite ${p.preco ? "text-xl md:text-2xl" : "text-lg"} leading-tight mb-3">${preco}</p>
+            <a href="${montarLinkWhatsapp(mensagem)}" target="_blank" rel="noopener"
+               aria-label="Perguntar sobre ${escaparHtml(nome)} de ${formatarNumero(p.btus)} BTUs pelo WhatsApp"
+               class="botao-zap !px-2 !py-2.5 text-sm md:text-base">Quero este</a>
+          </div>
+        </li>`;
+    }
+
+    function mostrarProdutos() {
+      const filtros = document.getElementById("filtros-produtos").elements;
+      const escolhidos = produtos.filter(p =>
+        (!filtros.marca.value || p.marca === filtros.marca.value) &&
+        (!filtros.btus.value || p.btus === Number(filtros.btus.value)) &&
+        (!filtros.condicao.value || p.condicao === filtros.condicao.value));
+      const visiveis = mostrarTodos ? escolhidos : escolhidos.slice(0, PRODUTOS_NA_PRIMEIRA_TELA);
+
+      document.getElementById("lista-produtos").innerHTML = visiveis.map(montarCartaoProduto).join("");
+      document.getElementById("status-produtos").textContent = escolhidos.length
+        ? `${escolhidos.length} ${escolhidos.length === 1 ? "aparelho" : "aparelhos"}`
+        : "Nenhum aparelho com esses filtros. Chame no WhatsApp que procuramos para você.";
+      document.getElementById("ver-mais-produtos").hidden = visiveis.length === escolhidos.length;
+      document.getElementById("whatsapp-produtos").hidden = escolhidos.length > 0;
+    }
+
+    async function carregarProdutos() {
+      try {
+        const resposta = await fetch(PLANILHA_PRODUTOS, { cache: "no-store" });
+        if (!resposta.ok) throw new Error(`Erro ${resposta.status} ao abrir a lista`);
+        produtos = lerCsv(await resposta.text())
+          .filter(p => p.marca && p.modelo && !/^n[aã]o$/i.test(p.mostrar))
+          .map(p => ({ ...p, btus: Number(p.btus.replace(/\D/g, "")), preco: lerPreco(p.preco) }))
+          // do menor tamanho para o maior; em cada um, os novos primeiro e depois o preço
+          .sort((a, b) => a.btus - b.btus
+            || /seminovo/i.test(a.condicao) - /seminovo/i.test(b.condicao)
+            || (a.preco || Infinity) - (b.preco || Infinity));
+        if (!produtos.length) throw new Error("Lista vazia");
+
+        // as opções dos filtros saem da própria lista
+        ["marca", "btus", "condicao"].forEach(campo => {
+          const select = document.getElementById(`filtro-${campo}`);
+          const valores = [...new Set(produtos.map(p => p[campo]).filter(Boolean))];
+          if (campo !== "btus") valores.sort();
+          valores.forEach(v => select.add(new Option(campo === "btus" ? formatarNumero(v) : v, v)));
+          // filtro com uma opção só não serve para nada
+          select.parentElement.hidden = valores.length < 2;
+        });
+        mostrarProdutos();
+      } catch (erro) {
+        console.warn("Lista de aparelhos:", erro);
+        document.getElementById("filtros-produtos").hidden = true;
+        document.getElementById("status-produtos").textContent =
+          "Não conseguimos abrir a lista agora. Chame no WhatsApp que passamos os modelos e preços.";
+        document.getElementById("whatsapp-produtos").hidden = false;
+      }
+    }
+
+    document.getElementById("filtros-produtos").addEventListener("change", () => {
+      mostrarTodos = false;
+      mostrarProdutos();
+    });
+    document.getElementById("ver-mais-produtos").addEventListener("click", () => {
+      mostrarTodos = true;
+      mostrarProdutos();
+    });
+    document.getElementById("btu-ver-aparelhos").addEventListener("click", evento => {
+      const filtros = document.getElementById("filtros-produtos");
+      filtros.reset();
+      filtros.elements.btus.value = evento.currentTarget.dataset.btus;
+      mostrarProdutos();
+      document.getElementById("aparelhos").scrollIntoView();
+    });
+
+    // ===================== FUNDOS =====================
+    // Desenha um cristal de neve: um braço repetido seis vezes.
+    function desenharFloco(modelo) {
+      const bracos = [
+        "M0 0V-100 M0 -34L-24 -52 M0 -34L24 -52 M0 -62L-20 -78 M0 -62L20 -78 M0 -84L-10 -94 M0 -84L10 -94",
+        "M0 0V-100 M0 -48L-34 -70 M0 -48L34 -70 M-19 -60L-20 -76 M19 -60L20 -76 M0 -78L-14 -90 M0 -78L14 -90",
+        "M0 -18V-100 M0 -18L-15.6 -9 M0 -40L-14 -50 M0 -40L14 -50 M0 -66L-28 -84 M0 -66L28 -84 M0 -88L-8 -96 M0 -88L8 -96",
+      ];
+      return [0, 60, 120, 180, 240, 300]
+        .map(g => `<path transform="rotate(${g})" d="${bracos[modelo]}"/>`).join("");
+    }
+
+    // Posições fixas: [x%, y%, tamanho, intensidade, modelo, giro]
+    const ARRANJOS = [
+      [[4,82,340,1,0,8],[96,10,220,.8,1,0],[47,6,70,.9,2,14],[88,88,120,.7,2,22],[24,13,46,1,1,5],[53,74,38,.8,0,30]],
+      [[97,76,300,1,1,12],[3,14,180,.8,2,0],[55,94,90,.8,0,18],[76,12,54,1,0,4],[16,66,40,.9,1,26]],
+      [[2,50,260,1,2,6],[98,40,260,.9,0,20],[30,8,50,.8,1,0],[70,92,60,.8,2,10]],
+    ];
+
+    function criarCamada(secao, tipo, conteudo) {
+      const camada = document.createElement("div");
+      camada.className = "camada";
+      camada.dataset.camada = tipo;
+      camada.setAttribute("aria-hidden", "true");
+      camada.innerHTML = conteudo;
+      secao.prepend(camada);
+    }
+
+    function aplicarFundo(estilo) {
+      document.querySelectorAll("[data-camada]").forEach(c => c.remove());
+
+      if (estilo !== "foto") {
+        document.querySelectorAll("[data-gelo]").forEach((secao, indice) => {
+          const escura = secao.dataset.gelo === "escuro";
+          const cor = escura ? "#BFEBFA" : "#247D99";
+          const forca = escura ? .22 : .14;
+          // na mistura, os flocos ficam mais discretos onde há foto
+          const ajuste = estilo === "misto" && secao.dataset.foto ? .6 : 1;
+          const flocos = ARRANJOS[indice % ARRANJOS.length].map(([x, y, lado, intensidade, modelo, giro]) => `
+            <svg viewBox="-110 -110 220 220" width="${lado}" height="${lado}" fill="none" stroke="${cor}"
+                 stroke-width="${Math.max(2.2, 260 / lado)}" stroke-linecap="round"
+                 style="--lado:${lado}px; left:${x}%; top:${y}%; opacity:${forca * intensidade * ajuste}">
+              <g transform="rotate(${giro})">${desenharFloco(modelo)}</g>
+            </svg>`).join("");
+          criarCamada(secao, "gelo", flocos);
+        });
+      }
+
+      if (estilo !== "gelo") {
+        document.querySelectorAll("[data-foto]").forEach(secao => {
+          criarCamada(secao, "foto",
+            `<img src="${FOTOS_FUNDO[secao.dataset.fotoNome]}" alt="" style="opacity:${secao.dataset.foto}" onerror="this.remove()">`);
+        });
+      }
+
+      document.querySelectorAll("[data-escolha]").forEach(botao => {
+        const ativo = botao.dataset.escolha === estilo;
+        botao.setAttribute("aria-pressed", String(ativo));
+        botao.classList.toggle("bg-marinho", ativo);
+        botao.classList.toggle("text-white", ativo);
+      });
+    }
+
+    function iniciarFundo() {
+      const parametros = new URLSearchParams(location.search);
+      const pedido = parametros.get("fundo");
+      aplicarFundo(["gelo", "foto", "misto"].includes(pedido) ? pedido : FUNDO_PADRAO);
+      const comparador = document.getElementById("comparador");
+      comparador.hidden = !parametros.has("comparar");
+      comparador.addEventListener("click", evento => {
+        const botao = evento.target.closest("[data-escolha]");
+        if (botao) aplicarFundo(botao.dataset.escolha);
+      });
+    }
+
+    // ===================== MENU DO CELULAR =====================
+    const botaoMenu = document.getElementById("menu-botao");
+    const menuCelular = document.getElementById("menu-celular");
+
+    function alternarMenu(abrir) {
+      menuCelular.hidden = !abrir;
+      botaoMenu.setAttribute("aria-expanded", String(abrir));
+      botaoMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+    }
+    botaoMenu.addEventListener("click", () => alternarMenu(menuCelular.hidden));
+    menuCelular.addEventListener("click", e => { if (e.target.closest("a")) alternarMenu(false); });
+
+    // ===================== INICIALIZAÇÃO =====================
+    document.querySelectorAll("[data-whatsapp]").forEach(el => {
+      el.href = montarLinkWhatsapp(el.dataset.whatsapp || WHATSAPP_MENSAGEM);
+    });
+
+    document.querySelectorAll("[data-icone-whatsapp]").forEach(svg => {
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "currentColor");
+      svg.innerHTML = `<path d="${ICONE_WHATSAPP}"/>`;
+    });
+
+    document.getElementById("mapa").src = `https://www.google.com/maps?q=${encodeURIComponent(BUSCA_MAPA)}&z=17&output=embed`;
+    document.getElementById("link-mapa").href = LINK_PERFIL_MAPA;
+    document.getElementById("ano").textContent = new Date().getFullYear();
+
+    montarServicos();
+    montarDuvidas();
+    iniciarFundo();
+    carregarProdutos();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
