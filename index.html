@@ -536,7 +536,7 @@
         texto: "Sem limpeza regular, o aparelho vira um risco para a saúde de quem respira aquele ar." },
       { nome: "Manutenção", opcao: "Manutenção ou conserto", foto: "manutencao.webp",
         texto: "Manutenção preventiva e conserto de aparelhos de várias marcas." },
-      { nome: "Assistência autorizada", opcao: "Assistência autorizada", foto: "assistencia.webp",
+      { nome: "Assistência autorizada", opcao: "Assistência autorizada", foto: "assistencia.webp?v=2",
         texto: "Atendimento autorizado Elgin, Gree e Daikin, com profissionais treinados." },
       { nome: "Projetos", opcao: "Projeto de climatização", foto: "projetos.webp",
         texto: "Do sistema central para a sua casa até projetos grandes para empresas." },
@@ -665,6 +665,8 @@
     let condicaoAtual = "Novo";   // aba escolhida: "Novo" ou "Seminovo"
 
     const ehSeminovo = p => /seminovo/i.test(p.condicao);
+    // Coluna "estoque" da planilha: se tiver um número 0 (ou menor), o aparelho é escondido
+    const estoqueZerado = estoque => /\d/.test(estoque || "") && Number(String(estoque).replace(/[^\d-]/g, "")) <= 0;
     const produtosDaAba = () => produtos.filter(p => ehSeminovo(p) === (condicaoAtual === "Seminovo"));
 
     // Lê o CSV, inclusive campos entre aspas (o Google Planilhas usa quando há vírgula)
@@ -799,7 +801,8 @@
         const resposta = await fetch(PLANILHA_PRODUTOS, { cache: "no-store" });
         if (!resposta.ok) throw new Error(`Erro ${resposta.status} ao abrir a lista`);
         produtos = lerCsv(await resposta.text())
-          .filter(p => p.marca && p.modelo && !/^n[aã]o$/i.test(p.mostrar))
+          // some do site: mostrar = "não", ou estoque preenchido com 0 (vazio = não controla estoque)
+          .filter(p => p.marca && p.modelo && !/^n[aã]o$/i.test(p.mostrar) && !estoqueZerado(p.estoque))
           .map(p => ({ ...p, btus: Number(p.btus.replace(/\D/g, "")), preco: lerPreco(p.preco) }))
           // do menor tamanho para o maior e, em cada um, do mais barato ao mais caro
           .sort((a, b) => a.btus - b.btus || (a.preco || Infinity) - (b.preco || Infinity));
