@@ -511,7 +511,8 @@
 
     // Lista de aparelhos: um arquivo CSV (planilha). Para usar o Google Planilhas,
     // publicar a planilha como CSV e colar o link aqui
-    const PLANILHA_PRODUTOS = PASTA_IMAGENS + "produtos.csv";
+    // planilha Google "Parcon - Aparelhos do site", aba Aparelhos publicada como CSV
+    const PLANILHA_PRODUTOS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBGYwOQqHgyY1sCl3T_LBORPJ42CWo5lV3Fuu6KiRK9k2xP-MjplC0eln0ho2SgJgu4bsz7TX-zLYQ/pub?gid=1954429688&single=true&output=csv";
     const PRODUTOS_NA_PRIMEIRA_TELA = 8;
 
     // Fundo do site: "gelo", "foto" ou "misto"
@@ -698,7 +699,9 @@
     // Aceita "2229", "2.229" ou "R$ 2.229,00". Vazio vira "Sob consulta"
     function lerPreco(texto) {
       let limpo = texto.replace(/[^\d.,]/g, "");
-      if (limpo.includes(",")) limpo = limpo.replace(/\./g, "").replace(",", ".");
+      // "2,099.90" (planilha em inglês): a vírgula é separador de milhar
+      if (/,\d{3}\./.test(limpo)) limpo = limpo.replace(/,/g, "");
+      else if (limpo.includes(",")) limpo = limpo.replace(/\./g, "").replace(",", ".");
       else if (/^\d{1,3}(\.\d{3})+$/.test(limpo)) limpo = limpo.replace(/\./g, "");
       const valor = Number(limpo);
       return valor > 0 ? valor : null;
