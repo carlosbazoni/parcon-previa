@@ -710,6 +710,12 @@
     const escaparHtml = texto => String(texto).replace(/[&<>"']/g,
       c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+    // Aceita o link "compartilhar" do Google Drive e troca pelo endereço da imagem
+    function linkDaFoto(link) {
+      const drive = (link || "").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*?id=)([\w-]+)/);
+      return drive ? `https://drive.google.com/thumbnail?id=${drive[1]}&sz=w800` : (link || "").trim();
+    }
+
     // Desenho usado enquanto o produto não tem foto própria
     const DESENHO_APARELHO = `
       <svg viewBox="0 0 200 130" class="w-full h-full" aria-hidden="true">
@@ -803,13 +809,21 @@
       try {
         const resposta = await fetch(PLANILHA_PRODUTOS, { cache: "no-store" });
         if (!resposta.ok) throw new Error(`Erro ${resposta.status} ao abrir a lista`);
-        produtos = lerCsv(await resposta.text())
+        const linhas = lerCsv(await resposta.text());
+        // sem a coluna "marca" o que veio não é a lista (ex.: página de erro do Google)
+        if (!linhas.length || !("marca" in linhas[0])) throw new Error("Lista inválida");
+        produtos = linhas
           // some do site: mostrar = "não", ou estoque preenchido com 0 (vazio = não controla estoque)
           .filter(p => p.marca && p.modelo && !/^n[aã]o$/i.test(p.mostrar) && !estoqueZerado(p.estoque))
-          .map(p => ({ ...p, btus: Number(p.btus.replace(/\D/g, "")), preco: lerPreco(p.preco) }))
+          .map(p => ({ ...p, btus: Number(p.btus.replace(/\D/g, "")), preco: lerPreco(p.preco), foto: linkDaFoto(p.foto) }))
           // do menor tamanho para o maior e, em cada um, do mais barato ao mais caro
           .sort((a, b) => a.btus - b.btus || (a.preco || Infinity) - (b.preco || Infinity));
-        if (!produtos.length) throw new Error("Lista vazia");
+        // nenhum aparelho marcado para aparecer: esconde a seção inteira e os links para ela
+        if (!produtos.length) {
+          document.getElementById("aparelhos").hidden = true;
+          document.querySelectorAll('a[href="#aparelhos"]').forEach(link => (link.closest("li") || link).hidden = true);
+          return;
+        }
         abrirAba(condicaoAtual);
       } catch (erro) {
         console.warn("Lista de aparelhos:", erro);
